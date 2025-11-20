@@ -1,0 +1,28 @@
+{
+  "name": "Steambound Vampire",
+  "slug": "steambound-vampire",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-20T18:26:52.309Z",
+  "updatedAt": "2025-11-20T18:26:52.309Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-20T18:26:52.309Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\steambound-vampire\\v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 2,
+        "difficulty": "medium",
+        "templateUsed": "Steambound Vampire"
+      },
+      "output": {
+        "targetCR": 2,
+        "actualCR": 3,
+        "crVariance": 1,
+        "warningCount": 1,
+        "generationTimeMs": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ww5e.dev/schemas/enemy-generator-output.json",
+  "title": "Enemy Generator Output",
+  "description": "Output contract for the Enemy Generator Agent",
+  "type": "object",
+  "required": [
+    "statBlock",
+    "filePath",
+    "version",
+    "warnings",
+    "metadata",
+    "challengeRating"
+  ],
+  "properties": {
+    "statBlock": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Complete enemy stat block in markdown format (D&D 5E standard)",
+      "contentMediaType": "text/markdown"
+    },
+    "filePath": {
+      "type": "string",
+      "pattern": "^sources/enemies/[a-z0-9-]+/v\\d+\\.md$",
+      "description": "Relative path to saved stat block file",
+      "examples": ["sources/enemies/fire-elemental-tank/v3.md"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version number of this generated enemy"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "category", "abilityName", "message"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["info", "warning", "critical"],
+            "description": "Warning severity level"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "damage",
+              "survivability",
+              "utility",
+              "non-standard",
+              "overpowered",
+              "underpowered",
+              "unclear"
+            ],
+            "description": "Warning category"
+          },
+          "abilityName": {
+            "type": "string",
+            "description": "Name of ability that triggered this warning"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-readable warning message"
+          },
+          "suggestion": {
+            "type": "string",
+            "description": "Optional suggestion for fixing the issue"
+          },
+          "ruleViolated": {
+            "type": "string",
+            "description": "D&D rule reference if applicable"
+          }
+        }
+      },
+      "description": "Balance warnings generated during validation"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "slug",
+        "latestVersion",
+        "totalVersions",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enemy name"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe enemy identifier"
+        },
+        "latestVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Latest version number"
+        },
+        "totalVersions": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total number of versions"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of first version"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of latest version"
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "version",
+              "createdAt",
+              "filePath",
+              "input",
+              "output"
+            ],
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "filePath": {
+                "type": "string",
+                "pattern": "^sources/enemies/[a-z0-9-]+/v\\d+\\.md$"
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "partySize": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "partyLevel": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "difficulty": {
+                    "type": "string",
+                    "enum": ["easy", "medium", "hard", "deadly"]
+                  },
+                  "templateUsed": {
+                    "type": "string",
+                    "description": "Template name or 'default'"
+                  }
+                }
+              },
+              "output": {
+                "type": "object",
+                "required": [
+                  "targetCR",
+                  "actualCR",
+                  "crVariance",
+                  "warningCount",
+                  "generationTimeMs"
+                ],
+                "properties": {
+                  "targetCR": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 30,
+                    "description": "Desired CR based on party parameters"
+                  },
+                  "actualCR": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 30,
+                    "description": "Calculated CR of generated enemy"
+                  },
+                  "crVariance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Absolute difference between target and actual CR"
+                  },
+                  "warningCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Number of balance warnings"
+                  },
+                  "generationTimeMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Time taken to generate enemy in milliseconds"
+                  }
+                }
+              },
+              "changeDescription": {
+                "type": "string",
+                "description": "Optional description of changes from previous version"
+              },
+              "changedBy": {
+                "type": "string",
+                "description": "User or agent identifier"
+              }
+            }
+          },
+          "description": "Version history entries"
+        }
+      },
+      "description": "Enemy metadata and version history"
+    },
+    "challengeRating": {
+      "type": "object",
+      "required": [
+        "targetCR",
+        "offensiveCR",
+        "defensiveCR",
+        "finalCR",
+        "proficiencyBonus",
+        "isBalanced",
+        "variance"
+      ],
+      "properties": {
+        "targetCR": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Target CR based on party parameters"
+        },
+        "offensiveCR": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Calculated offensive CR (damage output)"
+        },
+        "defensiveCR": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Calculated defensive CR (HP/AC)"
+        },
+        "finalCR": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Final CR (average of offensive and defensive)"
+        },
+        "proficiencyBonus": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9,
+          "description": "Proficiency bonus based on final CR"
+        },
+        "isBalanced": {
+          "type": "boolean",
+          "description": "Whether CR variance is within acceptable range (±0.5)"
+        },
+        "variance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Absolute difference between target and final CR"
+        },
+        "breakdown": {
+          "type": "object",
+          "description": "Detailed CR calculation breakdown for transparency",
+          "properties": {
+            "targetHP": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Expected HP for target CR"
+            },
+            "targetAC": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 25,
+              "description": "Expected AC for target CR"
+            },
+            "targetDamagePerRound": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Expected damage output per round"
+            },
+            "targetAttackBonus": {
+              "type": "integer",
+              "description": "Expected attack bonus"
+            },
+            "actualHP": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Generated enemy's HP"
+            },
+            "actualAC": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 25,
+              "description": "Generated enemy's AC"
+            },
+            "actualDamagePerRound": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Generated enemy's damage output"
+            },
+            "actualAttackBonus": {
+              "type": "integer",
+              "description": "Generated enemy's attack bonus"
+            },
+            "defensiveAdjustments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Reasons for defensive CR adjustments"
+            },
+            "offensiveAdjustments": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Reasons for offensive CR adjustments"
+            }
+          }
+        }
+      },
+      "description": "Challenge Rating calculation details"
+    }
+  },
+  "examples": [
+    {
+      "statBlock": "# Fire Elemental Tank\n\n*Large elemental, neutral*\n\n---\n\n**Armor Class** 15 (natural armor)\n**Hit Points** 102 (12d10 + 36)\n**Speed** 50 ft.\n\n---\n\n| STR | DEX | CON | INT | WIS | CHA |\n|:---:|:---:|:---:|:---:|:---:|:---:|\n| 10 (+0) | 17 (+3) | 16 (+3) | 6 (-2) | 10 (+0) | 7 (-2) |\n\n---\n\n**Damage Resistances** bludgeoning, piercing, and slashing from nonmagical attacks\n**Damage Immunities** fire, poison\n**Condition Immunities** exhaustion, grappled, paralyzed, petrified, poisoned, prone, restrained, unconscious\n**Senses** darkvision 60 ft., passive Perception 10\n**Languages** Ignan\n**Challenge** 5 (1,800 XP)\n\n---\n\n***Fire Form.*** The elemental can move through a space as narrow as 1 inch wide without squeezing...\n\n## Actions\n\n***Multiattack.*** The elemental makes two touch attacks.\n\n***Touch.*** *Melee Weapon Attack:* +6 to hit, reach 5 ft., one target. *Hit:* 10 (2d6 + 3) fire damage...",
+      "filePath": "sources/enemies/fire-elemental-tank/v1.md",
+      "version": 1,
+      "warnings": [],
+      "metadata": {
+        "name": "Fire Elemental Tank",
+        "slug": "fire-elemental-tank",
+        "latestVersion": 1,
+        "totalVersions": 1,
+        "createdAt": "2025-11-20T12:00:00Z",
+        "updatedAt": "2025-11-20T12:00:00Z",
+        "versions": [
+          {
+            "version": 1,
+            "createdAt": "2025-11-20T12:00:00Z",
+            "filePath": "sources/enemies/fire-elemental-tank/v1.md",
+            "input": {
+              "partySize": 4,
+              "partyLevel": 5,
+              "difficulty": "medium",
+              "templateUsed": "fire elemental tank"
+            },
+            "output": {
+              "targetCR": 5,
+              "actualCR": 5,
+              "crVariance": 0,
+              "warningCount": 0,
+              "generationTimeMs": 187
+            }
+          }
+        ]
+      },
+      "challengeRating": {
+        "targetCR": 5,
+        "offensiveCR": 5,
+        "defensiveCR": 5,
+        "finalCR": 5,
+        "proficiencyBonus": 3,
+        "isBalanced": true,
+        "variance": 0,
+        "breakdown": {
+          "targetHP": 100,
+          "targetAC": 15,
+          "targetDamagePerRound": 30,
+          "targetAttackBonus": 6,
+          "actualHP": 102,
+          "actualAC": 15,
+          "actualDamagePerRound": 29,
+          "actualAttackBonus": 6,
+          "defensiveAdjustments": [],
+          "offensiveAdjustments": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ww5e.dev/schemas/version-history.json",
+  "title": "Enemy Version History",
+  "description": "Schema for enemy metadata and version history storage",
+  "type": "object",
+  "required": [
+    "name",
+    "slug",
+    "latestVersion",
+    "totalVersions",
+    "createdAt",
+    "updatedAt",
+    "versions"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Enemy display name",
+      "examples": ["Fire Elemental Tank", "Ancient Vampire Lord"]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL-safe enemy identifier (used for directory naming)",
+      "examples": ["fire-elemental-tank", "ancient-vampire-lord"]
+    },
+    "latestVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Latest version number (auto-cleanup after 50 versions)"
+    },
+    "totalVersions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Total number of versions (includes deleted versions)"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of first version creation"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of latest version creation"
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "version",
+          "createdAt",
+          "filePath",
+          "input",
+          "output"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Sequential version number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of this version's creation"
+          },
+          "filePath": {
+            "type": "string",
+            "pattern": "^sources/enemies/[a-z0-9-]+/v\\d+\\.md$",
+            "description": "Relative path to version file",
+            "examples": ["sources/enemies/fire-elemental-tank/v3.md"]
+          },
+          "input": {
+            "type": "object",
+            "required": ["partySize", "partyLevel", "difficulty"],
+            "description": "Generation parameters for this version",
+            "properties": {
+              "partySize": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8,
+                "description": "Number of players"
+              },
+              "partyLevel": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Average party level"
+              },
+              "difficulty": {
+                "type": "string",
+                "enum": ["easy", "medium", "hard", "deadly"],
+                "description": "Target encounter difficulty"
+              },
+              "templateUsed": {
+                "type": "string",
+                "description": "Template name or 'default' if no template provided",
+                "examples": ["fire elemental tank", "default"]
+              },
+              "templateHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "SHA-256 hash of template content (for change detection)"
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": [
+              "targetCR",
+              "actualCR",
+              "crVariance",
+              "warningCount",
+              "generationTimeMs"
+            ],
+            "description": "Generation results for this version",
+            "properties": {
+              "targetCR": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Target CR based on party parameters"
+              },
+              "actualCR": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Calculated CR of generated enemy"
+              },
+              "crVariance": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Absolute difference between target and actual CR"
+              },
+              "warningCount": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of balance warnings generated"
+              },
+              "criticalWarningCount": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of critical-severity warnings"
+              },
+              "generationTimeMs": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Time taken to generate in milliseconds"
+              },
+              "offensiveCR": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Calculated offensive CR component"
+              },
+              "defensiveCR": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 30,
+                "description": "Calculated defensive CR component"
+              }
+            }
+          },
+          "changeDescription": {
+            "type": "string",
+            "description": "Optional user-provided description of changes from previous version",
+            "examples": [
+              "Increased HP to improve survivability",
+              "Added fire immunity per template",
+              "Rebalanced for CR 8 party"
+            ]
+          },
+          "changedBy": {
+            "type": "string",
+            "description": "User identifier or agent name that created this version",
+            "examples": ["user@example.com", "EnemyGeneratorAgent", "ManualEdit"]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "description": "Optional tags for categorization",
+            "examples": [["fire", "elemental", "tank"], ["undead", "boss", "spellcaster"]]
+          }
+        }
+      },
+      "description": "Array of version entries (sorted by version ascending)"
+    },
+    "statistics": {
+      "type": "object",
+      "description": "Aggregate statistics across all versions",
+      "properties": {
+        "averageCRVariance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Mean CR variance across all versions"
+        },
+        "averageGenerationTimeMs": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Mean generation time across all versions"
+        },
+        "totalWarnings": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sum of warnings across all versions"
+        },
+        "mostCommonDifficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard", "deadly"],
+          "description": "Most frequently used difficulty setting"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "Fire Elemental Tank",
+      "slug": "fire-elemental-tank",
+      "latestVersion": 3,
+      "totalVersions": 3,
+      "createdAt": "2025-11-20T10:00:00Z",
+      "updatedAt": "2025-11-20T14:30:00Z",
+      "versions": [
+        {
+          "version": 1,
+          "createdAt": "2025-11-20T10:00:00Z",
+          "filePath": "sources/enemies/fire-elemental-tank/v1.md",
+          "input": {
+            "partySize": 4,
+            "partyLevel": 5,
+            "difficulty": "medium",
+            "templateUsed": "fire elemental tank"
+          },
+          "output": {
+            "targetCR": 5,
+            "actualCR": 5,
+            "crVariance": 0,
+            "warningCount": 0,
+            "criticalWarningCount": 0,
+            "generationTimeMs": 187,
+            "offensiveCR": 5,
+            "defensiveCR": 5
+          },
+          "changedBy": "EnemyGeneratorAgent",
+          "tags": ["fire", "elemental", "tank"]
+        },
+        {
+          "version": 2,
+          "createdAt": "2025-11-20T12:15:00Z",
+          "filePath": "sources/enemies/fire-elemental-tank/v2.md",
+          "input": {
+            "partySize": 4,
+            "partyLevel": 6,
+            "difficulty": "hard",
+            "templateUsed": "fire elemental tank"
+          },
+          "output": {
+            "targetCR": 7,
+            "actualCR": 7,
+            "crVariance": 0,
+            "warningCount": 1,
+            "criticalWarningCount": 0,
+            "generationTimeMs": 203,
+            "offensiveCR": 7,
+            "defensiveCR": 7
+          },
+          "changeDescription": "Scaled up for level 6 party",
+          "changedBy": "user@example.com",
+          "tags": ["fire", "elemental", "tank"]
+        },
+        {
+          "version": 3,
+          "createdAt": "2025-11-20T14:30:00Z",
+          "filePath": "sources/enemies/fire-elemental-tank/v3.md",
+          "input": {
+            "partySize": 5,
+            "partyLevel": 6,
+            "difficulty": "medium",
+            "templateUsed": "fire elemental tank"
+          },
+          "output": {
+            "targetCR": 6,
+            "actualCR": 6.5,
+            "crVariance": 0.5,
+            "warningCount": 0,
+            "criticalWarningCount": 0,
+            "generationTimeMs": 195,
+            "offensiveCR": 7,
+            "defensiveCR": 6
+          },
+          "changeDescription": "Adjusted for 5-player party",
+          "changedBy": "EnemyGeneratorAgent",
+          "tags": ["fire", "elemental", "tank"]
+        }
+      ],
+      "statistics": {
+        "averageCRVariance": 0.167,
+        "averageGenerationTimeMs": 195,
+        "totalWarnings": 1,
+        "mostCommonDifficulty": "medium"
+      }
+    }
+  ]
+}

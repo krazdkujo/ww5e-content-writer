@@ -95,14 +95,40 @@ export async function validateCitations(
  * Sanitize entity name to prevent path traversal
  * Per contracts/research-agent.md: Only alphanumeric + hyphens allowed
  *
+ * SECURITY: Prevents path traversal attacks by:
+ * 1. Rejecting paths containing .. or / or \
+ * 2. Stripping all unsafe characters
+ * 3. Validating sanitized result is not empty
+ *
  * @param entityName - Raw entity name from user input
  * @returns Sanitized entity name safe for file paths
+ * @throws Error if entity name is invalid or contains path traversal attempts
  */
 export function sanitizeEntityName(entityName: string): string {
+  // Reject obvious path traversal attempts before processing
+  if (entityName.includes('..') || entityName.includes('/') || entityName.includes('\\')) {
+    throw new Error(
+      `Invalid entity name: "${entityName}". ` +
+      `Path traversal characters (.., /, \\) are not allowed. ` +
+      `Use only letters, numbers, spaces, and hyphens.`
+    );
+  }
+
   // Convert to lowercase, replace spaces with hyphens, remove unsafe characters
-  return entityName
+  const sanitized = entityName
     .toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/[^a-z0-9-]/g, '')
     .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
+
+  // Validate result is not empty
+  if (sanitized.length === 0) {
+    throw new Error(
+      `Invalid entity name: "${entityName}". ` +
+      `After sanitization, the name is empty. ` +
+      `Use only letters, numbers, spaces, and hyphens.`
+    );
+  }
+
+  return sanitized;
 }

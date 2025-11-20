@@ -1,0 +1,8 @@
+{
+  "sourceUrl": "https://5e.tools.com/dmscreen.html#crcalc",
+  "fetchTimestamp": "2025-11-20T12:00:00Z",
+  "contentHash": "mock-hash-for-development",
+  "fetchedBy": "manual-setup",
+  "version": "1.0.0",
+  "note": "Simplified CR tables based on DMG Chapter 9 for development"
+}
