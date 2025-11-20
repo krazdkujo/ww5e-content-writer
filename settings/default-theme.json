@@ -1,0 +1,16 @@
+{
+  "campaignSetting": "Generic D&D 5E",
+  "defaultCreatureType": "humanoid",
+  "defaultSize": "Medium",
+  "defaultAlignment": "true neutral",
+  "commonDamageTypes": ["bludgeoning", "piercing", "slashing"],
+  "commonResistances": [],
+  "commonImmunities": [],
+  "preferredCombatRole": "balanced",
+  "difficultyBias": 0,
+  "preferLegendaryActions": false,
+  "preferLairActions": false,
+  "preferMultiattack": true,
+  "descriptionTone": "heroic",
+  "namingConvention": "descriptive"
+}

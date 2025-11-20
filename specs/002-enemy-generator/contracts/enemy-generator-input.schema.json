@@ -1,0 +1,254 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ww5e.dev/schemas/enemy-generator-input.json",
+  "title": "Enemy Generator Input",
+  "description": "Input contract for the Enemy Generator Agent",
+  "type": "object",
+  "required": ["partyProfile"],
+  "properties": {
+    "partyProfile": {
+      "type": "object",
+      "description": "Characteristics of the adventuring party",
+      "required": ["size", "averageLevel", "difficulty"],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Number of players in the party"
+        },
+        "averageLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Average character level of the party"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard", "deadly"],
+          "description": "Desired encounter difficulty per DMG encounter building rules"
+        },
+        "composition": {
+          "type": "object",
+          "description": "Optional detailed party composition breakdown",
+          "properties": {
+            "fighters": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of martial characters"
+            },
+            "casters": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of full casters"
+            },
+            "halfCasters": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of half-casters (paladin, ranger, etc.)"
+            },
+            "rogues": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of skill-focused characters"
+            },
+            "tanks": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of high AC/HP characters"
+            },
+            "healers": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of characters with healing abilities"
+            }
+          }
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "description": "Optional template for themed enemy customization",
+      "required": ["theme"],
+      "properties": {
+        "theme": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enemy theme (e.g., 'fire elemental', 'vampire lord')",
+          "examples": ["fire elemental tank", "undead necromancer", "dragon wyrmling"]
+        },
+        "creatureType": {
+          "type": "string",
+          "enum": [
+            "aberration",
+            "beast",
+            "celestial",
+            "construct",
+            "dragon",
+            "elemental",
+            "fey",
+            "fiend",
+            "giant",
+            "humanoid",
+            "monstrosity",
+            "ooze",
+            "plant",
+            "undead"
+          ],
+          "description": "D&D 5E creature type"
+        },
+        "size": {
+          "type": "string",
+          "enum": ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"],
+          "description": "Creature size"
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "lawful good",
+            "neutral good",
+            "chaotic good",
+            "lawful neutral",
+            "true neutral",
+            "chaotic neutral",
+            "lawful evil",
+            "neutral evil",
+            "chaotic evil",
+            "unaligned"
+          ],
+          "description": "Creature alignment"
+        },
+        "damageTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Preferred damage types for attacks",
+          "examples": [["fire", "bludgeoning"], ["necrotic", "cold"]]
+        },
+        "resistances": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Suggested damage resistances"
+        },
+        "immunities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Suggested damage immunities"
+        },
+        "vulnerabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Suggested damage vulnerabilities"
+        },
+        "combatRole": {
+          "type": "string",
+          "enum": ["tank", "striker", "controller", "support", "balanced"],
+          "description": "Combat role guidance"
+        },
+        "preferredRange": {
+          "type": "string",
+          "enum": ["melee", "ranged", "mixed"],
+          "description": "Preferred combat range"
+        },
+        "customAbilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "description", "type"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Ability name"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Full ability description (included as-written)"
+              },
+              "type": {
+                "type": "string",
+                "enum": ["trait", "action", "reaction", "legendary"],
+                "description": "Ability category"
+              }
+            }
+          },
+          "description": "Custom abilities to include (included as-written per FR-009)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Freeform notes from DM"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional metadata for generation tracking",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "description": "Unique identifier for this generation request"
+        },
+        "generatedBy": {
+          "type": "string",
+          "description": "User or agent identifier"
+        },
+        "changeDescription": {
+          "type": "string",
+          "description": "Description of changes from previous version"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "partyProfile": {
+        "size": 4,
+        "averageLevel": 5,
+        "difficulty": "medium"
+      }
+    },
+    {
+      "partyProfile": {
+        "size": 4,
+        "averageLevel": 8,
+        "difficulty": "hard",
+        "composition": {
+          "fighters": 2,
+          "casters": 1,
+          "halfCasters": 1,
+          "rogues": 0,
+          "tanks": 2,
+          "healers": 1
+        }
+      },
+      "template": {
+        "theme": "fire elemental tank",
+        "creatureType": "elemental",
+        "size": "Large",
+        "alignment": "true neutral",
+        "damageTypes": ["fire", "bludgeoning"],
+        "resistances": ["cold", "nonmagical physical"],
+        "immunities": ["fire", "poison"],
+        "vulnerabilities": ["cold"],
+        "combatRole": "tank",
+        "preferredRange": "melee",
+        "customAbilities": [
+          {
+            "name": "Heat Aura",
+            "description": "Any creature that starts its turn within 10 feet of the elemental takes 5 (1d10) fire damage.",
+            "type": "trait"
+          }
+        ],
+        "notes": "Should feel imposing but beatable for a level 8 party"
+      }
+    }
+  ]
+}

@@ -166,12 +166,12 @@ Per plan.md, this is a single project using Claude Code slash commands:
 - [x] T070 [P] Create example workflow walkthrough in examples/quickstart-walkthrough.md (step-by-step vampire example)
 - [x] T071 Update README.md with installation instructions, agent overview, and quickstart link
 - [x] T072 Create ARCHITECTURE.md documenting agent swarm pattern, file-based coordination, determinism guarantees
-- [ ] T073 [P] Add JSDoc comments to all public functions in src/ modules
-- [ ] T074 Run quickstart.md validation per spec.md User Story 1 acceptance scenario 1
+- [x] T073 [P] Add JSDoc comments to all public functions in src/ modules
+- [x] T074 Run quickstart.md validation per spec.md User Story 1 acceptance scenario 1
 - [ ] T075 Performance optimization: cache schema validation results to avoid redundant Zod parsing
-- [ ] T076 Security hardening: add path traversal prevention to entity name sanitization
-- [ ] T077 [P] Create troubleshooting guide in docs/TROUBLESHOOTING.md (common errors, solutions)
-- [ ] T078 Create contribution guide in docs/CONTRIBUTING.md (how to add new entity types, extend agents)
+- [x] T076 Security hardening: add path traversal prevention to entity name sanitization
+- [x] T077 [P] Create troubleshooting guide in docs/TROUBLESHOOTING.md (common errors, solutions)
+- [x] T078 Create contribution guide in docs/CONTRIBUTING.md (how to add new entity types, extend agents)
 
 ---
 

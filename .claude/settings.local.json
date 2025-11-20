@@ -9,7 +9,10 @@
       "Bash(test:*)",
       "Bash(curl:*)",
       "Bash(cat:*)",
-      "Bash(npx tsx:*)"
+      "Bash(npx tsx:*)",
+      "Bash(git fetch:*)",
+      "Bash(powershell.exe -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly)",
+      "Bash(powershell.exe -File .specify/scripts/powershell/setup-plan.ps1 -Json)"
     ],
     "deny": [],
     "ask": []
