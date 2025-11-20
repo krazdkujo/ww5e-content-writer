@@ -1,0 +1,66 @@
+{
+  "name": "Bugbear",
+  "size": "M",
+  "type": {
+    "type": "humanoid",
+    "tags": [
+      "goblinoid"
+    ]
+  },
+  "source": "MM",
+  "alignment": [
+    "C",
+    "E"
+  ],
+  "ac": "16 (hide armor, shield)",
+  "hp": {
+    "average": 27,
+    "formula": "5d8+5"
+  },
+  "speed": {
+    "walk": 30
+  },
+  "str": 15,
+  "dex": 14,
+  "con": 13,
+  "int": 8,
+  "wis": 11,
+  "cha": 9,
+  "skill": {
+    "stealth": "+6",
+    "survival": "+2"
+  },
+  "senses": "darkvision 60 ft.",
+  "passive": 10,
+  "languages": "Common, Goblin",
+  "cr": "1",
+  "trait": [
+    {
+      "name": "Brute",
+      "entries": [
+        "A melee weapon deals one extra die of its damage when the bugbear hits with it (included in the attack)."
+      ]
+    },
+    {
+      "name": "Surprise Attack",
+      "entries": [
+        "If the bugbear surprises a creature and hits it with an attack during the first round of combat, the target takes an extra 7 ({@dice 2d6}) damage from the attack."
+      ]
+    }
+  ],
+  "action": [
+    {
+      "name": "Morningstar",
+      "entries": [
+        "Melee Weapon Attack: {@hit +4} to hit, reach 5 ft., one target. Hit: 11 ({@dice 2d8+2}) piercing damage."
+      ]
+    },
+    {
+      "name": "Javelin",
+      "entries": [
+        "Melee or Ranged Weapon Attack: {@hit +4} to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 9 ({@dice 2d6+2}) piercing damage in melee or 5 ({@dice 1d6+2}) piercing damage at range."
+      ]
+    }
+  ],
+  "page": 33
+}

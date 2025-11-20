@@ -1,0 +1,41 @@
+{
+  "name": "ww5e-content-writer",
+  "version": "0.1.0",
+  "description": "Deterministic D&D 5E content generation using research and flavor agents",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src tests",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "dnd",
+    "5e",
+    "content-generation",
+    "claude-code",
+    "deterministic"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "^1.40.1",
+    "playwright": "^1.40.1",
+    "proper-lockfile": "^4.1.2",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/proper-lockfile": "^4.1.4",
+    "memfs": "^4.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

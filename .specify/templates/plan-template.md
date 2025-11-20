@@ -31,7 +31,19 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify compliance with `.specify/memory/constitution.md` principles:
+
+- [ ] **I. Source Truth Authority**: All source documents identified and available in `/sources/`
+- [ ] **II. Deterministic Subagent Orchestration**: Agent dependencies and I/O contracts explicitly defined
+- [ ] **III. Hook-Enforced Quality Gates**: Validation criteria specified for automated checking
+- [ ] **IV. Template-Driven Content Structure**: Content type templates selected and referenced
+- [ ] **V. Slash Commands as Single-Responsibility Agents**: Command pipeline defined with clear boundaries
+
+**Violations & Justifications**:
+
+| Principle | Violation | Justification | Mitigation |
+|-----------|-----------|---------------|------------|
+| [If none, write "None"] | [What rule is being bent] | [Why necessary for this feature] | [How to minimize impact] |
 
 ## Project Structure
 
