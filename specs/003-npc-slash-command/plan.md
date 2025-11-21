@@ -7,7 +7,7 @@
 
 ## Summary
 
-Create a `/npc` slash command that provides an interactive workflow for generating D&D 5E NPCs deterministically. The command supports two CR specification methods: (1) automatic CR calculation from party profile (size, level, difficulty), or (2) direct CR specification. The command integrates with the existing `EnemyGeneratorAgent` to produce balanced stat blocks, saves NPCs to versioned file storage (`sources/enemies/{slug}/v{version}.md`), handles name collisions via slug disambiguation, and provides comprehensive output display including stats, file paths, and balance warnings.
+Create a `/dnd-npc` slash command that provides an interactive workflow for generating D&D 5E NPCs deterministically. The command supports two CR specification methods: (1) automatic CR calculation from party profile (size, level, difficulty), or (2) direct CR specification. The command integrates with the existing `EnemyGeneratorAgent` to produce balanced stat blocks, saves NPCs to versioned file storage (`sources/enemies/{slug}/v{version}.md`), handles name collisions via slug disambiguation, and provides comprehensive output display including stats, file paths, and balance warnings.
 
 ## Technical Context
 
@@ -65,7 +65,7 @@ specs/003-npc-slash-command/
 # Single project structure (existing)
 .claude/
 └── commands/
-    └── npc.md           # NEW: Slash command implementation
+    └── dnd-npc.md       # NEW: Slash command implementation
 
 src/
 ├── agents/
@@ -94,7 +94,7 @@ sources/
         └── latest.md
 ```
 
-**Structure Decision**: This feature extends the existing single-project structure by adding a new slash command file (`.claude/commands/npc.md`) that orchestrates existing services. No new source code modules are required—the command directly imports and uses `EnemyGeneratorAgent` and supporting services. This maintains architectural simplicity and reuses the proven deterministic generation pipeline.
+**Structure Decision**: This feature extends the existing single-project structure by adding a new slash command file (`.claude/commands/dnd-npc.md`) that orchestrates existing services. No new source code modules are required—the command directly imports and uses `EnemyGeneratorAgent` and supporting services. This maintains architectural simplicity and reuses the proven deterministic generation pipeline.
 
 ## Complexity Tracking
 

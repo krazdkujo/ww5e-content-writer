@@ -64,6 +64,29 @@ npm run type-check
 
 ---
 
+## Command Naming Convention
+
+All D&D content generation commands follow the `/dnd-` prefix pattern for consistency and discoverability:
+
+- **Pattern**: `/dnd-<action>`
+- **Purpose**: Groups all D&D commands together, making them easy to discover via autocomplete
+- **Examples**:
+  - `/dnd-npc` - Generate D&D 5E NPCs
+  - `/dnd-research` - Fetch D&D entities from 5e.tools
+  - `/dnd-flavor` - Apply setting-appropriate tone
+  - `/dnd-validate` - Verify citations and mechanics
+
+**Future D&D Commands** (planned):
+- `/dnd-monster` - Generate monster stat blocks
+- `/dnd-spell` - Generate spell descriptions
+- `/dnd-encounter` - Generate combat encounters
+- `/dnd-item` - Generate magic items
+- `/dnd-location` - Generate adventure locations
+
+**Note**: Project management commands use a different pattern (`/speckit.*`) and are not prefixed with `/dnd-`.
+
+---
+
 ## Commands
 
 ### `/dnd.research <entity-name>`

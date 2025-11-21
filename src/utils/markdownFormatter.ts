@@ -178,3 +178,175 @@ export function formatStatBlock(enemy: EnemyStatBlock): string {
 
   return sections.join('\n');
 }
+
+// ============================================================================
+// CR Documentation Formatting
+// ============================================================================
+
+import type {
+  CRDocumentation,
+  PartyParameters,
+  DirectCRParameters,
+  ReferenceCreature,
+  AbilityContribution,
+} from '../models/CRDocumentation.js';
+
+export function formatCRDocumentation(crDoc: CRDocumentation): string {
+  const sections = [
+    formatCRHeader(crDoc),
+    formatCRSummary(crDoc),
+    formatInputParameters(crDoc),
+    formatReferenceCreatures(crDoc),
+    formatAbilityBreakdown(crDoc),
+    formatCRCalculationDetails(crDoc),
+    formatGenerationMetadata(crDoc),
+  ];
+
+  return sections.join('\n\n---\n\n');
+}
+
+function formatCRHeader(crDoc: CRDocumentation): string {
+  return `# Challenge Rating Documentation: ${crDoc.npcName} (CR ${crDoc.assignedCR})
+
+**Version**: v${crDoc.version}
+**Generated**: ${crDoc.generatedAt}
+**Calculation Method**: ${crDoc.calculationMethod === 'party-based' ? 'Party-Based' : 'Direct Specification'}`;
+}
+
+function formatCRSummary(crDoc: CRDocumentation): string {
+  let summary = `## Summary
+
+**Assigned CR**: ${crDoc.assignedCR}`;
+
+  if (crDoc.defensiveCR !== undefined && crDoc.offensiveCR !== undefined) {
+    summary += `
+**Defensive CR**: ${crDoc.defensiveCR.toFixed(1)} (HP-based with AC adjustment)
+**Offensive CR**: ${crDoc.offensiveCR.toFixed(1)} (DPR-based with attack bonus adjustment)`;
+  }
+
+  if (crDoc.crVariance !== undefined) {
+    summary += `
+**CR Variance**: ${crDoc.crVariance.toFixed(1)}`;
+
+    if (crDoc.crVariance > 0.5) {
+      summary += `
+
+⚠️ **Warning**: CR variance exceeds 0.5, indicating potential balance concerns`;
+    }
+  }
+
+  return summary;
+}
+
+function formatInputParameters(crDoc: CRDocumentation): string {
+  const params = crDoc.inputParameters;
+
+  if (crDoc.calculationMethod === 'party-based') {
+    const partyParams = params as PartyParameters;
+    return `## Input Parameters
+
+### Party-Based CR Calculation
+
+- **Party Size**: ${partyParams.partySize} players
+- **Party Level**: ${partyParams.partyLevel}
+- **Encounter Difficulty**: ${partyParams.difficulty}
+- **Calculated CR**: ${partyParams.calculatedCR} (from XP threshold table)`;
+  } else {
+    const directParams = params as DirectCRParameters;
+    return `## Input Parameters
+
+### Direct CR Specification
+
+- **Specified CR**: ${directParams.specifiedCR} (user-provided)`;
+  }
+}
+
+function formatReferenceCreatures(crDoc: CRDocumentation): string {
+  if (!crDoc.referenceCreatures || crDoc.referenceCreatures.length === 0) {
+    return `## Reference Creatures
+
+*No reference creatures provided for this CR*`;
+  }
+
+  let section = `## Reference Creatures`;
+
+  for (const creature of crDoc.referenceCreatures) {
+    section += `
+
+### ${creature.name} (CR ${creature.cr})
+- **Source**: ${creature.source}${creature.page ? ` p.${creature.page}` : ''}`;
+
+    if (creature.type) {
+      section += `
+- **Type**: ${creature.type}`;
+    }
+
+    if (creature.role) {
+      section += `
+- **Role**: ${creature.role.charAt(0).toUpperCase() + creature.role.slice(1)}`;
+    }
+  }
+
+  return section;
+}
+
+function formatAbilityBreakdown(crDoc: CRDocumentation): string {
+  let section = `## Ability Breakdown`;
+
+  for (const ability of crDoc.abilityBreakdown) {
+    section += `
+
+### ${ability.abilityName} (${ability.category.charAt(0).toUpperCase() + ability.category.slice(1)})
+- **CR Impact**: ${ability.crImpact > 0 ? '+' : ''}${ability.crImpact}`;
+
+    if (ability.isCustom && ability.customDetails) {
+      const details = ability.customDetails;
+      section += `
+- **Based on**: ${details.sourceAbility} (${details.sourceBook}${details.sourcePage ? ` p.${details.sourcePage}` : ''})
+- **Modifications**:`;
+
+      for (const mod of details.modifications) {
+        section += `
+  - ${mod}`;
+      }
+
+      if (details.modificationExamples && details.modificationExamples.length > 0) {
+        section += `
+- **Summary**: ${details.modificationExamples.join(', ')}`;
+      }
+    }
+  }
+
+  return section;
+}
+
+function formatCRCalculationDetails(crDoc: CRDocumentation): string {
+  if (crDoc.defensiveCR === undefined || crDoc.offensiveCR === undefined) {
+    return `## CR Calculation Details
+
+*CR calculation details not available for this NPC*`;
+  }
+
+  return `## CR Calculation Details
+
+### Defensive CR Calculation
+- **Defensive CR**: ${crDoc.defensiveCR.toFixed(1)}
+- Based on HP, AC, and resistances/immunities
+
+### Offensive CR Calculation
+- **Offensive CR**: ${crDoc.offensiveCR.toFixed(1)}
+- Based on damage per round (DPR) and attack bonus/save DC
+
+### Final CR
+- **Average**: (${crDoc.defensiveCR.toFixed(1)} + ${crDoc.offensiveCR.toFixed(1)}) / 2 = ${((crDoc.defensiveCR + crDoc.offensiveCR) / 2).toFixed(1)}
+- **Assigned**: ${crDoc.assignedCR}`;
+}
+
+function formatGenerationMetadata(crDoc: CRDocumentation): string {
+  return `## Generation Metadata
+
+- **Generated At**: ${crDoc.generatedAt}
+- **NPC Slug**: ${crDoc.slug}
+- **Version**: ${crDoc.version}
+- **Generator**: WW5E Content Writer`;
+}

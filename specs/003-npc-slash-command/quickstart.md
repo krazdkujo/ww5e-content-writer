@@ -1,4 +1,4 @@
-# Quickstart: `/npc` Command
+# Quickstart: `/dnd-npc` Command
 
 **Feature**: Interactive NPC Creation Command
 **Audience**: Developers implementing the feature
@@ -6,7 +6,7 @@
 
 ## Overview
 
-The `/npc` command is a Claude Code slash command that generates D&D 5E NPCs through an interactive or quick-mode workflow. It orchestrates existing services (`EnemyGeneratorAgent`, `versionHistory`, etc.) without introducing new business logic.
+The `/dnd-npc` command is a Claude Code slash command that generates D&D 5E NPCs through an interactive or quick-mode workflow. It orchestrates existing services (`EnemyGeneratorAgent`, `versionHistory`, etc.) without introducing new business logic.
 
 **Key Architectural Principle**: Thin orchestration layer over existing deterministic generation pipeline.
 
@@ -14,7 +14,7 @@ The `/npc` command is a Claude Code slash command that generates D&D 5E NPCs thr
 
 ### 1. Create Command File
 
-**Location**: `.claude/commands/npc.md`
+**Location**: `.claude/commands/dnd-npc.md`
 
 **Structure**:
 ```markdown
@@ -121,16 +121,16 @@ console.log(`CR: ${result.challengeRating.finalCR}`);
 
 ### 3. Add Tests
 
-**Location**: `tests/integration/npcCommand.test.ts`
+**Location**: `tests/integration/dnd-npcCommand.test.ts`
 
 ```typescript
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { execSync } from 'child_process';
 
-describe('/npc command', () => {
+describe('/dnd-npc command', () => {
   it('should generate NPC with party profile', () => {
     const output = execSync(
-      'npx tsx .claude/commands/npc.md --quick --party-level 5 --party-size 4',
+      'npx tsx .claude/commands/dnd-npc.md --quick --party-level 5 --party-size 4',
       { encoding: 'utf-8' }
     );
 
@@ -140,7 +140,7 @@ describe('/npc command', () => {
 
   it('should generate NPC with direct CR', () => {
     const output = execSync(
-      'npx tsx .claude/commands/npc.md --quick --cr 3',
+      'npx tsx .claude/commands/dnd-npc.md --quick --cr 3',
       { encoding: 'utf-8' }
     );
 
@@ -211,7 +211,7 @@ describe('/npc command', () => {
 **Solution**: Always call `rl.close()` after each prompt
 
 ### 3. Slug Collision Race Condition
-**Problem**: Two simultaneous `/npc` commands with same name
+**Problem**: Two simultaneous `/dnd-npc` commands with same name
 **Solution**: Accept race (both create separate NPCs with -2, -3 suffixes)
 
 ### 4. Interactive Mode in Quick Mode
@@ -239,7 +239,7 @@ function log(message: string) {
 mkdir -p sources/enemies/goblin-shaman
 
 # Run command (should create goblin-shaman-2)
-/npc --quick --cr 3 --name "Goblin Shaman"
+/dnd-npc --quick --cr 3 --name "Goblin Shaman"
 
 # Verify new directory
 ls sources/enemies/
@@ -274,9 +274,9 @@ process.stdin = mockStdin as any;
 ## Next Steps
 
 After implementing:
-1. Run integration tests: `npm test tests/integration/npcCommand.test.ts`
-2. Manual test interactive mode: `/npc` (no args)
-3. Manual test quick mode: `/npc --quick --cr 5 --name "Test NPC"`
+1. Run integration tests: `npm test tests/integration/dnd-npcCommand.test.ts`
+2. Manual test interactive mode: `/dnd-npc` (no args)
+3. Manual test quick mode: `/dnd-npc --quick --cr 5 --name "Test NPC"`
 4. Verify file output structure in `sources/enemies/`
 5. Check balance warnings in generated markdown files
 
@@ -293,5 +293,5 @@ See existing slash commands for patterns:
 **Questions?** Check:
 - [spec.md](./spec.md) - Requirements and acceptance criteria
 - [data-model.md](./data-model.md) - Data structures and transformations
-- [contracts/npc-command-interface.md](./contracts/npc-command-interface.md) - Detailed interface specification
+- [contracts/dnd-npc-command-interface.md](./contracts/dnd-npc-command-interface.md) - Detailed interface specification
 - [research.md](./research.md) - Technical decisions and rationale

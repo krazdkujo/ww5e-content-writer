@@ -13,7 +13,7 @@ Interactive command for generating D&D 5E NPCs using the deterministic enemy gen
 ## Command Syntax
 
 ```
-/npc [--quick] [--party-size <n>] [--party-level <n>] [--cr <n>] [--name <name>] [--difficulty <diff>] [--type <type>] [--size <size>] [--alignment <align>] [--setting <setting>]
+/dnd-npc [--quick] [--party-size <n>] [--party-level <n>] [--cr <n>] [--name <name>] [--difficulty <diff>] [--type <type>] [--size <size>] [--alignment <align>] [--setting <setting>]
 ```
 
 ## Parameters (All Optional)
@@ -49,23 +49,23 @@ npx tsx src/commands/npc.ts [arguments]
 
 ### Interactive Mode
 ```bash
-/npc
+/dnd-npc
 # Prompts for CR method, then party info or direct CR, then customizations
 ```
 
 ### Quick Mode with Party
 ```bash
-/npc --quick --party-level 5 --party-size 4 --difficulty hard
+/dnd-npc --quick --party-level 5 --party-size 4 --difficulty hard
 ```
 
 ### Quick Mode with Direct CR
 ```bash
-/npc --quick --cr 3 --name "Goblin Shaman" --type humanoid --size Small
+/dnd-npc --quick --cr 3 --name "Goblin Shaman" --type humanoid --size Small
 ```
 
 ### Full Customization
 ```bash
-/npc --quick --party-level 10 --party-size 5 --difficulty deadly --name "Ancient Lich" --type undead --size Large --alignment "lawful evil" --setting "Dark Fantasy"
+/dnd-npc --quick --party-level 10 --party-size 5 --difficulty deadly --name "Ancient Lich" --type undead --size Large --alignment "lawful evil" --setting "Dark Fantasy"
 ```
 
 ## Features

@@ -260,7 +260,7 @@ Console Output (user-facing results)
 - **Implementation**: `fs.mkdirSync(path, { recursive: true })`
 
 ### Concurrent Execution
-- **Scenario**: Two `/npc` commands run simultaneously
+- **Scenario**: Two `/dnd-npc` commands run simultaneously
 - **Behavior**: Atomic file operations prevent corruption; may create `slug-2` vs `slug-3` depending on race
 - **Mitigation**: Not a problem (separate NPCs are fine); slug collision check is not transactional
 
