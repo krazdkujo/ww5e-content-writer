@@ -21,6 +21,7 @@ export interface VersionEntry {
   };
   changeDescription?: string;
   changedBy?: string;
+  crDocumentationPath?: string | null;
 }
 
 export interface EnemyMetadata {
@@ -31,4 +32,7 @@ export interface EnemyMetadata {
   createdAt: string;
   updatedAt: string;
   versions: VersionEntry[];
+  fileNamingVersion?: 'legacy' | 'slug-prefixed';
+  migrationStatus?: 'not-started' | 'in-progress' | 'completed';
+  deprecatedFiles?: string[];
 }

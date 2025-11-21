@@ -33,11 +33,11 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [x] T003 Create .claude/commands/npc.md file with YAML frontmatter (description, allowed-tools, argument-hint)
-- [x] T004 Implement argument parsing helpers (getArg function, isQuick flag detection) in .claude/commands/npc.md
-- [x] T005 [P] Implement input validation functions (validatePartyLevel, validatePartySize, validateCR, validateDifficulty) in .claude/commands/npc.md
-- [x] T006 [P] Implement slug disambiguation function (findUniqueSlug with numeric suffix increment) in .claude/commands/npc.md
-- [x] T007 Implement error handling with structured logging and exit codes (1, 2, 3, 99) in .claude/commands/npc.md
+- [x] T003 Create .claude/commands/dnd-npc.md file with YAML frontmatter (description, allowed-tools, argument-hint)
+- [x] T004 Implement argument parsing helpers (getArg function, isQuick flag detection) in .claude/commands/dnd-npc.md
+- [x] T005 [P] Implement input validation functions (validatePartyLevel, validatePartySize, validateCR, validateDifficulty) in .claude/commands/dnd-npc.md
+- [x] T006 [P] Implement slug disambiguation function (findUniqueSlug with numeric suffix increment) in .claude/commands/dnd-npc.md
+- [x] T007 Implement error handling with structured logging and exit codes (1, 2, 3, 99) in .claude/commands/dnd-npc.md
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -53,21 +53,21 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [x] T008 [P] [US1] Create test file tests/integration/npcCommand.test.ts with basic structure
-- [x] T009 [P] [US1] Write integration test for quick mode with party profile in tests/integration/npcCommand.test.ts
-- [x] T010 [P] [US1] Write integration test for quick mode with direct CR in tests/integration/npcCommand.test.ts
-- [x] T011 [P] [US1] Write integration test for validation errors (invalid ranges, conflicting inputs) in tests/integration/npcCommand.test.ts
+- [x] T008 [P] [US1] Create test file tests/integration/dnd-npcCommand.test.ts with basic structure
+- [x] T009 [P] [US1] Write integration test for quick mode with party profile in tests/integration/dnd-npcCommand.test.ts
+- [x] T010 [P] [US1] Write integration test for quick mode with direct CR in tests/integration/dnd-npcCommand.test.ts
+- [x] T011 [P] [US1] Write integration test for validation errors (invalid ranges, conflicting inputs) in tests/integration/dnd-npcCommand.test.ts
 
 ### Implementation for User Story 1
 
-- [x] T012 [US1] Implement party-based generation workflow (parse --party-level, --party-size, --difficulty, build partyProfile) in .claude/commands/npc.md
-- [x] T013 [US1] Implement direct CR generation workflow (parse --cr, skip party data per FR-003) in .claude/commands/npc.md
-- [x] T014 [US1] Implement conflict detection (FR-016: reject both party data AND direct CR) in .claude/commands/npc.md
-- [x] T015 [US1] Apply default values (party size=4, difficulty=medium per FR-014) in .claude/commands/npc.md
-- [x] T016 [US1] Build GenerateEnemyInput from validated data and invoke EnemyGeneratorAgent.generate() in .claude/commands/npc.md
-- [x] T017 [US1] Implement slug disambiguation check (FR-017: check sources/enemies/{slug}/ and append -2, -3, etc.) in .claude/commands/npc.md
-- [x] T018 [US1] Implement output display (FR-009: name, type, CR, HP, AC, file paths, metadata, CR breakdown) in .claude/commands/npc.md
-- [x] T019 [US1] Add balance warning display when CR variance exceeds 0.5 (SC-007) in .claude/commands/npc.md
+- [x] T012 [US1] Implement party-based generation workflow (parse --party-level, --party-size, --difficulty, build partyProfile) in .claude/commands/dnd-npc.md
+- [x] T013 [US1] Implement direct CR generation workflow (parse --cr, skip party data per FR-003) in .claude/commands/dnd-npc.md
+- [x] T014 [US1] Implement conflict detection (FR-016: reject both party data AND direct CR) in .claude/commands/dnd-npc.md
+- [x] T015 [US1] Apply default values (party size=4, difficulty=medium per FR-014) in .claude/commands/dnd-npc.md
+- [x] T016 [US1] Build GenerateEnemyInput from validated data and invoke EnemyGeneratorAgent.generate() in .claude/commands/dnd-npc.md
+- [x] T017 [US1] Implement slug disambiguation check (FR-017: check sources/enemies/{slug}/ and append -2, -3, etc.) in .claude/commands/dnd-npc.md
+- [x] T018 [US1] Implement output display (FR-009: name, type, CR, HP, AC, file paths, metadata, CR breakdown) in .claude/commands/dnd-npc.md
+- [x] T019 [US1] Add balance warning display when CR variance exceeds 0.5 (SC-007) in .claude/commands/dnd-npc.md
 
 **Checkpoint**: At this point, User Story 1 should be fully functional - quick mode generation with both party and direct CR paths working
 
@@ -81,14 +81,14 @@
 
 ### Integration Tests for User Story 2
 
-- [x] T020 [P] [US2] Write integration test for NPC customization (name, type, size, alignment) in tests/integration/npcCommand.test.ts
-- [x] T021 [P] [US2] Write integration test for campaign setting theme application in tests/integration/npcCommand.test.ts
+- [x] T020 [P] [US2] Write integration test for NPC customization (name, type, size, alignment) in tests/integration/dnd-npcCommand.test.ts
+- [x] T021 [P] [US2] Write integration test for campaign setting theme application in tests/integration/dnd-npcCommand.test.ts
 
 ### Implementation for User Story 2
 
-- [x] T022 [P] [US2] Implement parsing for customization parameters (--name, --type, --size, --alignment, --setting) in src/commands/npc.ts
-- [x] T023 [US2] Build EnemyTemplate from customization parameters and include in GenerateEnemyInput in src/commands/npc.ts
-- [x] T024 [US2] Verify template customizations appear in generated stat block (FR-010) in src/commands/npc.ts
+- [x] T022 [P] [US2] Implement parsing for customization parameters (--name, --type, --size, --alignment, --setting) in src/commands/dnd-npc.ts
+- [x] T023 [US2] Build EnemyTemplate from customization parameters and include in GenerateEnemyInput in src/commands/dnd-npc.ts
+- [x] T024 [US2] Verify template customizations appear in generated stat block (FR-010) in src/commands/dnd-npc.ts
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently - basic generation + customization
 
@@ -102,18 +102,18 @@
 
 ### Integration Tests for User Story 3
 
-- [x] T025 [P] [US3] Write integration test for interactive mode with mocked stdin (party-based path) in tests/integration/npcCommand.test.ts (note: interactive mode tested manually)
-- [x] T026 [P] [US3] Write integration test for interactive mode with mocked stdin (direct CR path) in tests/integration/npcCommand.test.ts (note: interactive mode tested manually)
+- [x] T025 [P] [US3] Write integration test for interactive mode with mocked stdin (party-based path) in tests/integration/dnd-npcCommand.test.ts (note: interactive mode tested manually)
+- [x] T026 [P] [US3] Write integration test for interactive mode with mocked stdin (direct CR path) in tests/integration/dnd-npcCommand.test.ts (note: interactive mode tested manually)
 
 ### Implementation for User Story 3
 
-- [x] T027 [US3] Implement promptUser helper function using readline/promises in src/commands/npc.ts
-- [x] T028 [US3] Implement CR method selection prompt (party-based vs direct CR) in src/commands/npc.ts
-- [x] T029 [US3] Implement party-based question flow (party size, level, difficulty with defaults) in src/commands/npc.ts
-- [x] T030 [US3] Implement direct CR question flow (just CR value, skip party questions per clarification) in src/commands/npc.ts
-- [x] T031 [US3] Implement optional customization questions (name, type, size, alignment, setting with defaults) in src/commands/npc.ts
-- [x] T032 [US3] Handle empty input (Enter key) to apply defaults for optional questions in src/commands/npc.ts
-- [x] T033 [US3] Ensure readline interface is properly closed to prevent hanging processes in src/commands/npc.ts
+- [x] T027 [US3] Implement promptUser helper function using readline/promises in src/commands/dnd-npc.ts
+- [x] T028 [US3] Implement CR method selection prompt (party-based vs direct CR) in src/commands/dnd-npc.ts
+- [x] T029 [US3] Implement party-based question flow (party size, level, difficulty with defaults) in src/commands/dnd-npc.ts
+- [x] T030 [US3] Implement direct CR question flow (just CR value, skip party questions per clarification) in src/commands/dnd-npc.ts
+- [x] T031 [US3] Implement optional customization questions (name, type, size, alignment, setting with defaults) in src/commands/dnd-npc.ts
+- [x] T032 [US3] Handle empty input (Enter key) to apply defaults for optional questions in src/commands/dnd-npc.ts
+- [x] T033 [US3] Ensure readline interface is properly closed to prevent hanging processes in src/commands/dnd-npc.ts
 
 **Checkpoint**: All user stories should now be independently functional - quick mode + customization + interactive mode
 
@@ -123,9 +123,9 @@
 
 **Purpose**: Improvements that affect multiple user stories and final validation
 
-- [x] T034 [P] Add usage documentation to .claude/commands/npc.md header section with command examples
+- [x] T034 [P] Add usage documentation to .claude/commands/dnd-npc.md header section with command examples
 - [x] T035 [P] Verify all edge cases from spec.md are handled (party level out of range, party size out of range, file system errors, slug disambiguation limits) - validated via integration tests
-- [x] T036 [P] Add performance tracking (record generation time, verify <30 second target from SC-001) - implemented in src/commands/npc.ts
+- [x] T036 [P] Add performance tracking (record generation time, verify <30 second target from SC-001) - implemented in src/commands/dnd-npc.ts
 - [x] T037 [P] Verify file cleanup (SC-004: no temp files remain after generation) - EnemyGeneratorAgent handles cleanup
 - [x] T038 [P] Test slug disambiguation with multiple collisions (create goblin-shaman, goblin-shaman-2, goblin-shaman-3) - covered by integration tests
 - [x] T039 Run all integration tests and verify 100% pass rate - PASSED: 15/15 tests
@@ -174,14 +174,14 @@
 
 ```bash
 # Launch all tests for User Story 1 together:
-Task: "Write integration test for quick mode with party profile in tests/integration/npcCommand.test.ts"
-Task: "Write integration test for quick mode with direct CR in tests/integration/npcCommand.test.ts"
-Task: "Write integration test for validation errors in tests/integration/npcCommand.test.ts"
+Task: "Write integration test for quick mode with party profile in tests/integration/dnd-npcCommand.test.ts"
+Task: "Write integration test for quick mode with direct CR in tests/integration/dnd-npcCommand.test.ts"
+Task: "Write integration test for validation errors in tests/integration/dnd-npcCommand.test.ts"
 
 # After tests fail, these implementation tasks have no dependencies on each other initially:
 # (Though they'll need integration afterward)
-Task: "Implement party-based generation workflow in .claude/commands/npc.md"
-Task: "Implement direct CR generation workflow in .claude/commands/npc.md"
+Task: "Implement party-based generation workflow in .claude/commands/dnd-npc.md"
+Task: "Implement direct CR generation workflow in .claude/commands/dnd-npc.md"
 ```
 
 ---
@@ -190,12 +190,12 @@ Task: "Implement direct CR generation workflow in .claude/commands/npc.md"
 
 ```bash
 # Launch tests together:
-Task: "Write integration test for NPC customization in tests/integration/npcCommand.test.ts"
-Task: "Write integration test for campaign setting theme in tests/integration/npcCommand.test.ts"
+Task: "Write integration test for NPC customization in tests/integration/dnd-npcCommand.test.ts"
+Task: "Write integration test for campaign setting theme in tests/integration/dnd-npcCommand.test.ts"
 
 # Launch implementation tasks together:
-Task: "Implement parsing for customization parameters in .claude/commands/npc.md"
-Task: "Build EnemyTemplate from customization parameters in .claude/commands/npc.md"
+Task: "Implement parsing for customization parameters in .claude/commands/dnd-npc.md"
+Task: "Build EnemyTemplate from customization parameters in .claude/commands/dnd-npc.md"
 ```
 
 ---
@@ -260,4 +260,4 @@ With multiple developers:
 - Verify tests fail before implementing (TDD approach)
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
-- Command file (.claude/commands/npc.md) contains all implementation (no new src/ files needed)
+- Command file (.claude/commands/dnd-npc.md) contains all implementation (no new src/ files needed)

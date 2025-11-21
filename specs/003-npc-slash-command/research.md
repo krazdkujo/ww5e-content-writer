@@ -2,7 +2,7 @@
 
 **Date**: 2025-11-20
 **Feature**: 003-npc-slash-command
-**Purpose**: Document technical decisions and best practices for implementing the `/npc` slash command
+**Purpose**: Document technical decisions and best practices for implementing the `/dnd-npc` slash command
 
 ## Research Questions
 
@@ -260,7 +260,7 @@ async function promptUser(question: string): Promise<string> {
 - Test validation errors
 - Test file output structure
 
-**Test Location**: `tests/integration/npcCommand.test.ts`
+**Test Location**: `tests/integration/dnd-npcCommand.test.ts`
 
 ## Open Questions
 

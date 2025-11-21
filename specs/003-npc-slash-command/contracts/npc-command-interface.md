@@ -1,4 +1,4 @@
-# Contract: `/npc` Command Interface
+# Contract: `/dnd-npc` Command Interface
 
 **Version**: 1.0.0
 **Date**: 2025-11-20
@@ -7,7 +7,7 @@
 ## Command Signature
 
 ```bash
-/npc [--quick] [--party-size <n>] [--party-level <n>] [--cr <n>] [--name <name>] [--difficulty <diff>] [--type <type>] [--size <size>] [--alignment <align>] [--setting <setting>]
+/dnd-npc [--quick] [--party-size <n>] [--party-level <n>] [--cr <n>] [--name <name>] [--difficulty <diff>] [--type <type>] [--size <size>] [--alignment <align>] [--setting <setting>]
 ```
 
 ## Parameters
@@ -296,7 +296,7 @@ None - this is a terminal command (produces files, no programmatic consumers)
 | Validation errors | Verify all error conditions and exit codes |
 | File output structure | Verify directory, metadata, and markdown structure |
 
-**Test Location**: `tests/integration/npcCommand.test.ts`
+**Test Location**: `tests/integration/dnd-npcCommand.test.ts`
 
 ## Version History
 

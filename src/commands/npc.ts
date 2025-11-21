@@ -1,7 +1,12 @@
 import { EnemyGeneratorAgent } from '../agents/enemyGenerator.js';
 import { createInterface } from 'readline/promises';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
+import { generateCRDocumentation } from '../services/crDocumentation.js';
+import { getCRDocumentationPath } from '../services/versionHistory.js';
+import type { CRDocumentation, AbilityContribution } from '../models/CRDocumentation.js';
+import type { EnemyStatBlock } from '../models/EnemyStatBlock.js';
+import type { EnemyMetadata } from '../models/EnemyMetadata.js';
 
 // Parse arguments
 const args = process.argv.slice(2);
@@ -83,6 +88,57 @@ async function promptUser(question: string): Promise<string> {
   return answer.trim();
 }
 
+// Extract ability breakdown from stat block for CR documentation
+function extractAbilityBreakdown(enemy: EnemyStatBlock): AbilityContribution[] {
+  const abilities: AbilityContribution[] = [];
+
+  // Extract from traits
+  if (enemy.traits && enemy.traits.length > 0) {
+    for (const trait of enemy.traits) {
+      abilities.push({
+        abilityName: trait.name,
+        crImpact: 0, // Would need CR calculation to determine actual impact
+        category: 'utility',
+        isCustom: false,
+        customDetails: null,
+      });
+    }
+  }
+
+  // Extract from actions
+  if (enemy.actions && enemy.actions.length > 0) {
+    for (const action of enemy.actions) {
+      // Determine if offensive or utility based on description
+      const isAttack = action.description.includes('attack') ||
+                       action.description.includes('damage') ||
+                       action.description.includes('hit');
+
+      abilities.push({
+        abilityName: action.name,
+        crImpact: 0, // Would need CR calculation to determine actual impact
+        category: isAttack ? 'offensive' : 'utility',
+        isCustom: false,
+        customDetails: null,
+      });
+    }
+  }
+
+  // Extract from legendary actions if present
+  if (enemy.legendaryActions && enemy.legendaryActions.length > 0) {
+    for (const action of enemy.legendaryActions) {
+      abilities.push({
+        abilityName: action.name,
+        crImpact: 0,
+        category: 'offensive',
+        isCustom: false,
+        customDetails: null,
+      });
+    }
+  }
+
+  return abilities;
+}
+
 try {
   // Parse command-line arguments
   let partySize = getArg('--party-size');
@@ -107,8 +163,8 @@ try {
   // Quick mode validation
   if (isQuick && !targetCR && !partyLevel) {
     console.error('[NPC Generator] ERROR: --quick mode requires either --party-level or --cr');
-    console.error('[NPC Generator] Usage: /npc --quick --party-level 5');
-    console.error('[NPC Generator]    or: /npc --quick --cr 3');
+    console.error('[NPC Generator] Usage: /dnd-npc --quick --party-level 5');
+    console.error('[NPC Generator]    or: /dnd-npc --quick --cr 3');
     process.exit(1);
   }
 
@@ -226,6 +282,52 @@ try {
   // Note: Slug disambiguation is handled by EnemyGeneratorAgent internally
   // The agent already checks for existing slugs and appends suffixes as needed
 
+  // Generate CR documentation (non-blocking)
+  let crDocPath: string | null = null;
+  try {
+    console.log('[CR Documentation] Generating CR documentation...');
+
+    // Build CR documentation object
+    const crDoc: CRDocumentation = {
+      npcName: result.statBlock.name,
+      slug: result.slug,
+      version: result.version,
+      assignedCR: result.statBlock.challengeRating,
+      calculationMethod: input.targetCR !== undefined ? 'direct-cr' : 'party-based',
+      inputParameters: input.targetCR !== undefined
+        ? { specifiedCR: input.targetCR }
+        : {
+            partySize: input.partyProfile!.size,
+            partyLevel: input.partyProfile!.averageLevel,
+            difficulty: input.partyProfile!.difficulty,
+            calculatedCR: result.challengeRating.targetCR,
+          },
+      abilityBreakdown: extractAbilityBreakdown(result.statBlock),
+      defensiveCR: result.challengeRating.defensiveCR,
+      offensiveCR: result.challengeRating.offensiveCR,
+      crVariance: Math.abs(result.challengeRating.defensiveCR - result.challengeRating.offensiveCR),
+      generatedAt: new Date().toISOString(),
+    };
+
+    crDocPath = await generateCRDocumentation(crDoc);
+
+    // Update metadata to include CR documentation path
+    const metadataPath = join('sources', 'enemies', result.slug, 'metadata.json');
+    if (existsSync(metadataPath)) {
+      const metadata: EnemyMetadata = JSON.parse(readFileSync(metadataPath, 'utf-8'));
+      const versionEntry = metadata.versions.find(v => v.version === result.version);
+      if (versionEntry) {
+        versionEntry.crDocumentationPath = crDocPath;
+        writeFileSync(metadataPath, JSON.stringify(metadata, null, 2), 'utf-8');
+      }
+    }
+
+  } catch (error: any) {
+    console.warn(`[CR Documentation] WARNING: Failed to generate CR documentation: ${error.message}`);
+    console.warn('[CR Documentation] NPC was created successfully, but CR documentation is missing');
+    // Non-blocking error - continue with exit code 3 at the end
+  }
+
   // Display results
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
 
@@ -245,8 +347,11 @@ try {
 
   console.log('\n--- Files Created ---');
   console.log(`Stat Block: ${result.filePath}`);
+  if (crDocPath) {
+    console.log(`CR Documentation: ${crDocPath}`);
+  }
+  console.log(`Latest Link: sources/enemies/${result.slug}/${result.slug}-latest.md`);
   console.log(`Metadata: sources/enemies/${result.slug}/metadata.json`);
-  console.log(`Latest: sources/enemies/${result.slug}/latest.md`);
 
   console.log('\n--- Stats ---');
   console.log(`Version: ${result.version}`);
@@ -278,7 +383,8 @@ try {
   console.log(`[NPC Generator] Done! (${elapsed}s)`);
   console.log('='.repeat(60));
 
-  process.exit(0);
+  // Exit with code 3 if CR documentation generation failed (partial success)
+  process.exit(crDocPath === null ? 3 : 0);
 
 } catch (error: any) {
   if (error.code === 'ENOENT' && error.path) {

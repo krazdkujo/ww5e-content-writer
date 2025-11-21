@@ -3,7 +3,7 @@ import { execSync } from 'child_process';
 import { existsSync, rmSync, mkdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
-describe('/npc command - User Story 1: Quick NPC Generation', () => {
+describe('/dnd-npc command - User Story 1: Quick NPC Generation', () => {
   const testOutputDir = join(process.cwd(), 'sources', 'enemies');
 
   beforeEach(() => {
@@ -40,12 +40,14 @@ describe('/npc command - User Story 1: Quick NPC Generation', () => {
       expect(output).toContain('Files Created');
       expect(output).toContain('sources/enemies/');
 
-      // Verify file was created
+      // Verify files were created with new naming pattern
       const slugMatch = output.match(/sources\/enemies\/([^\s/]+)\//);
       if (slugMatch) {
         const slug = slugMatch[1];
         expect(existsSync(join(testOutputDir, slug))).toBe(true);
-        expect(existsSync(join(testOutputDir, slug, 'v1.md'))).toBe(true);
+        expect(existsSync(join(testOutputDir, slug, `${slug}-v1.md`))).toBe(true);
+        expect(existsSync(join(testOutputDir, slug, `${slug}-latest.md`))).toBe(true);
+        expect(existsSync(join(testOutputDir, slug, `${slug}-v1-cr.md`))).toBe(true);
         expect(existsSync(join(testOutputDir, slug, 'metadata.json'))).toBe(true);
       }
     });
@@ -235,7 +237,7 @@ describe('/npc command - User Story 1: Quick NPC Generation', () => {
       for (let i = 0; i < 5; i++) {
         try {
           const output = execSync(
-            `npx tsx .claude/commands/npc.md --quick --cr ${3 + i} --name "Test Variance ${i}"`,
+            `npx tsx .claude/commands/dnd-npc.md --quick --cr ${3 + i} --name "Test Variance ${i}"`,
             { encoding: 'utf-8', cwd: process.cwd() }
           );
 

@@ -12,10 +12,20 @@ const ENEMIES_BASE_DIR = path.join(process.cwd(), 'sources', 'enemies');
 const MAX_VERSIONS = 50;
 
 function slugify(name: string): string {
-  return name
+  const slug = name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+
+  // Truncate to 200 characters max to ensure full file path stays under filesystem limits
+  // This leaves room for "-v999-cr.md" suffix (13 chars) + directory structure
+  const MAX_SLUG_LENGTH = 200;
+  if (slug.length > MAX_SLUG_LENGTH) {
+    console.warn(`[Version History] Slug truncated from ${slug.length} to ${MAX_SLUG_LENGTH} characters`);
+    return slug.substring(0, MAX_SLUG_LENGTH);
+  }
+
+  return slug;
 }
 
 function getEnemyDir(slug: string): string {
@@ -27,12 +37,18 @@ function getMetadataPath(slug: string): string {
 }
 
 function getVersionPath(slug: string, version: number): string {
-  return path.join(getEnemyDir(slug), `v${version}.md`);
+  return path.join(getEnemyDir(slug), `${slug}-v${version}.md`);
 }
 
 function getLatestPath(slug: string): string {
-  return path.join(getEnemyDir(slug), 'latest.md');
+  return path.join(getEnemyDir(slug), `${slug}-latest.md`);
 }
+
+function getCRDocumentationPath(slug: string, version: number): string {
+  return path.join(getEnemyDir(slug), `${slug}-v${version}-cr.md`);
+}
+
+export { getCRDocumentationPath };
 
 async function loadMetadata(slug: string): Promise<EnemyMetadata | null> {
   const metadataPath = getMetadataPath(slug);
@@ -82,6 +98,32 @@ async function cleanupOldVersions(slug: string, metadata: EnemyMetadata): Promis
   metadata.totalVersions = metadata.versions.length;
 }
 
+async function handleLegacyLatestFile(slug: string): Promise<void> {
+  const oldLatestPath = path.join(getEnemyDir(slug), 'latest.md');
+  const newLatestPath = getLatestPath(slug);
+
+  // Only handle migration if old file exists and new doesn't
+  if (fs.existsSync(oldLatestPath) && !fs.existsSync(newLatestPath)) {
+    console.log(`[Migration] Detected legacy latest.md for ${slug}`);
+    console.log(`[Migration] Transitioning from 'legacy' to 'slug-prefixed' naming...`);
+
+    // Load metadata to update migration status
+    const metadata = await loadMetadata(slug);
+    if (metadata) {
+      const previousStatus = metadata.migrationStatus || 'not-started';
+      metadata.migrationStatus = 'in-progress';
+      metadata.deprecatedFiles = metadata.deprecatedFiles || [];
+      if (!metadata.deprecatedFiles.includes('latest.md')) {
+        metadata.deprecatedFiles.push('latest.md');
+      }
+      await saveMetadata(slug, metadata);
+
+      console.log(`[Migration] Status: ${previousStatus} → in-progress`);
+      console.log(`[Migration] Marked latest.md as deprecated (will coexist with ${slug}-latest.md)`);
+    }
+  }
+}
+
 export interface SaveEnemyOptions {
   enemy: EnemyStatBlock;
   input: {
@@ -128,12 +170,21 @@ export async function saveEnemy(options: SaveEnemyOptions): Promise<{
       createdAt: now,
       updatedAt: now,
       versions: [],
+      fileNamingVersion: 'slug-prefixed',
     };
   } else {
     // Existing enemy - increment version
     metadata.latestVersion += 1;
     metadata.totalVersions += 1;
     metadata.updatedAt = now;
+
+    // Ensure fileNamingVersion is set for existing NPCs
+    if (!metadata.fileNamingVersion) {
+      metadata.fileNamingVersion = 'slug-prefixed';
+    }
+
+    // Handle legacy latest.md migration
+    await handleLegacyLatestFile(slug);
   }
 
   const version = metadata.latestVersion;
