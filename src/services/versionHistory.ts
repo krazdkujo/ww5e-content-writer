@@ -131,6 +131,12 @@ export interface SaveEnemyOptions {
     partyLevel: number;
     difficulty: EncounterDifficulty;
     templateUsed?: string;
+    // T023: Track flavor parameters for regeneration
+    customAbilities?: string;
+    customAppearance?: string;
+    customBehavior?: string;
+    customPersonality?: string;
+    settingPath?: string;
   };
   output: {
     targetCR: number;
@@ -138,6 +144,9 @@ export interface SaveEnemyOptions {
     crVariance: number;
     warningCount: number;
     generationTimeMs: number;
+    // T023: Track flavor generation metrics
+    flavorGenerationTimeMs?: number;
+    flavorValidationWarnings?: number;
   };
   changeDescription?: string;
   changedBy?: string;

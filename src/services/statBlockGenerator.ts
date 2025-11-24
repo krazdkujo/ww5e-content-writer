@@ -13,6 +13,8 @@ interface GenerationOptions {
   party: PartyProfile;
   targetCR: number;
   template?: EnemyTemplate;
+  // T040: Support direct custom ability integration
+  customAbilities?: import('../models/CustomAbility.js').CustomAbility[];
 }
 
 // T022: Ability score calculation based on CR
@@ -224,18 +226,24 @@ export async function generateStatBlock(options: GenerationOptions): Promise<Ene
   // Generate base actions with theme
   const baseActions = generateActions(targetCR, abilityScores, crRow.proficiencyBonus, theme);
 
-  // T030: Integrate custom abilities from template
+  // T030 + T040: Integrate custom abilities from template OR direct customAbilities parameter
   const customAbilities: SpecialAbility[] = [];
   const balanceWarnings = [];
 
-  if (template?.customAbilities && template.customAbilities.length > 0) {
+  // Merge custom abilities from both template and direct parameter
+  const allCustomAbilities = [
+    ...(template?.customAbilities || []),
+    ...(options.customAbilities || []),
+  ] as any[];
+
+  if (allCustomAbilities.length > 0) {
     // Validate custom abilities
-    const warnings = validateAllCustomAbilities(template.customAbilities, targetCR);
+    const warnings = validateAllCustomAbilities(allCustomAbilities as any, targetCR);
     balanceWarnings.push(...warnings);
 
     // Convert custom abilities to SpecialAbility format
-    for (let i = 0; i < template.customAbilities.length; i++) {
-      const customAbility = template.customAbilities[i];
+    for (let i = 0; i < allCustomAbilities.length; i++) {
+      const customAbility = allCustomAbilities[i];
       const abilityWarnings = warnings.filter(w => w.abilityName === customAbility.name);
 
       customAbilities.push({
@@ -248,12 +256,15 @@ export async function generateStatBlock(options: GenerationOptions): Promise<Ene
   }
 
   // Combine actions and traits
-  const customActions = template?.customAbilities
-    ? customAbilities.filter((_, i) => template.customAbilities[i].actionType === 'action' || !template.customAbilities[i].actionType)
+  const customActions = allCustomAbilities.length > 0
+    ? customAbilities.filter((_, i) => {
+        const ability = allCustomAbilities[i];
+        return ability?.type === 'action' || ability?.type === 'bonus_action' || ability?.type === 'reaction' || ability?.type === 'legendary_action';
+      })
     : [];
   const traits = generateTraits(targetCR);
-  const customTraits = template?.customAbilities
-    ? customAbilities.filter((_, i) => template.customAbilities[i].actionType === 'trait')
+  const customTraits = allCustomAbilities.length > 0
+    ? customAbilities.filter((_, i) => allCustomAbilities[i]?.type === 'trait')
     : [];
 
   // Calculate speeds based on size/CR and template
@@ -267,7 +278,7 @@ export async function generateStatBlock(options: GenerationOptions): Promise<Ene
   }
 
   // Get XP from tables
-  const xp = tables.experiencePoints[targetCR.toString()] || 0;
+  const xp = tables.experiencePoints[targetCR as number] || 0;
 
   // Apply theme-based resistances
   const damageResistances: string[] = [];

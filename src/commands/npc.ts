@@ -7,6 +7,11 @@ import { getCRDocumentationPath } from '../services/versionHistory.js';
 import type { CRDocumentation, AbilityContribution } from '../models/CRDocumentation.js';
 import type { EnemyStatBlock } from '../models/EnemyStatBlock.js';
 import type { EnemyMetadata } from '../models/EnemyMetadata.js';
+// T029-T037: Import custom ability and flavor support
+import { parseCustomAbilities } from '../services/customAbilityIntegrator.js';
+import type { CustomFlavorInput } from '../models/CustomFlavorInput.js';
+import type { SettingDocument } from '../flavor/setting-parser.js';
+import { parseSettingDocument } from '../flavor/setting-parser.js';
 
 // Parse arguments
 const args = process.argv.slice(2);
@@ -124,8 +129,8 @@ function extractAbilityBreakdown(enemy: EnemyStatBlock): AbilityContribution[] {
   }
 
   // Extract from legendary actions if present
-  if (enemy.legendaryActions && enemy.legendaryActions.length > 0) {
-    for (const action of enemy.legendaryActions) {
+  if (enemy.legendaryActions && enemy.legendaryActions.actions.length > 0) {
+    for (const action of enemy.legendaryActions.actions) {
       abilities.push({
         abilityName: action.name,
         crImpact: 0,
@@ -150,6 +155,12 @@ try {
   let size = getArg('--size');
   let alignment = getArg('--alignment');
   let campaignSetting = getArg('--setting');
+
+  // T029-T032: Parse custom ability and flavor parameters
+  const abilitiesParam = getArg('--abilities');
+  const appearanceParam = getArg('--appearance');
+  const flavorParam = getArg('--flavor');
+  const settingDocPath = getArg('--setting-doc');
 
   // Validation: Cannot provide both party data and direct CR (FR-016)
   if ((partyLevel || partySize) && targetCR) {
@@ -273,6 +284,54 @@ try {
     }
   }
 
+  // T034-T036: Process custom abilities and flavor
+  if (abilitiesParam) {
+    try {
+      console.log('[NPC Generator] Parsing custom abilities...');
+      const parseResult = parseCustomAbilities(abilitiesParam);
+
+      if (parseResult.errors.length > 0) {
+        console.error('[NPC Generator] ERROR: Failed to parse some abilities:');
+        for (const error of parseResult.errors) {
+          console.error(`  - ${error}`);
+        }
+        process.exit(1);
+      }
+
+      input.customAbilities = parseResult.abilities;
+      console.log(`[NPC Generator] Parsed ${input.customAbilities.length} custom abilities`);
+    } catch (error: any) {
+      console.error(`[NPC Generator] ERROR: Failed to parse custom abilities: ${error.message}`);
+      process.exit(1);
+    }
+  }
+
+  if (appearanceParam || flavorParam) {
+    input.customFlavor = {} as CustomFlavorInput;
+    if (appearanceParam) {
+      input.customFlavor.appearance = appearanceParam;
+      console.log('[NPC Generator] Using custom appearance text');
+    }
+    if (flavorParam) {
+      // For now, treat --flavor as behavior text
+      // Could be enhanced to parse "behavior: X, personality: Y" format
+      input.customFlavor.behavior = flavorParam;
+      console.log('[NPC Generator] Using custom flavor text');
+    }
+  }
+
+  // T037: Load setting document if provided
+  if (settingDocPath) {
+    try {
+      console.log(`[NPC Generator] Loading setting document: ${settingDocPath}`);
+      input.setting = await parseSettingDocument(settingDocPath);
+      console.log(`[NPC Generator] Setting loaded: ${input.setting.title}`);
+    } catch (error: any) {
+      console.error(`[NPC Generator] ERROR: Failed to load setting document: ${error.message}`);
+      process.exit(1);
+    }
+  }
+
   // Generate the NPC
   console.log('\n[NPC Generator] Generating NPC...\n');
 
@@ -366,8 +425,8 @@ try {
   console.log('\n--- CR Breakdown ---');
   console.log(`Target CR: ${result.challengeRating.targetCR}`);
   console.log(`Final CR: ${result.challengeRating.finalCR}`);
-  console.log(`Defensive CR: ${result.challengeRating.defensiveCR} (HP: ${result.challengeRating.effectiveHP}, AC: ${result.statBlock.armorClass})`);
-  console.log(`Offensive CR: ${result.challengeRating.offensiveCR} (DPR: ${result.challengeRating.damagePerRound}, Attack: ${result.challengeRating.attackBonus})`);
+  console.log(`Defensive CR: ${result.challengeRating.defensiveCR} (HP: ${result.challengeRating.breakdown.actualHP}, AC: ${result.statBlock.armorClass})`);
+  console.log(`Offensive CR: ${result.challengeRating.offensiveCR} (DPR: ${result.challengeRating.breakdown.actualDamagePerRound}, Attack: ${result.challengeRating.breakdown.actualAttackBonus})`);
   console.log(`Variance: ${result.challengeRating.variance.toFixed(2)}`);
 
   if (Math.abs(result.challengeRating.variance) > 0.5) {

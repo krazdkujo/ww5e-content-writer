@@ -30,6 +30,20 @@ export interface ResolvedTheme {
   themeSource: 'template' | 'settings' | 'fallback';
 }
 
+function mapCombatRoleToPreferred(role: string): 'balanced' | 'tank' | 'striker' {
+  switch (role) {
+    case 'tank':
+      return 'tank';
+    case 'striker':
+      return 'striker';
+    case 'controller':
+    case 'support':
+    case 'balanced':
+    default:
+      return 'balanced';
+  }
+}
+
 export async function resolveTheme(template?: EnemyTemplate): Promise<ResolvedTheme> {
   const defaultTheme = await loadDefaultTheme();
 
@@ -41,7 +55,7 @@ export async function resolveTheme(template?: EnemyTemplate): Promise<ResolvedTh
       size: defaultTheme.defaultSize,
       alignment: defaultTheme.defaultAlignment,
       damageTypes: defaultTheme.commonDamageTypes,
-      preferredCombatRole: defaultTheme.preferredCombatRole,
+      preferredCombatRole: mapCombatRoleToPreferred(defaultTheme.preferredCombatRole),
       difficultyBias: defaultTheme.difficultyBias,
       preferMultiattack: defaultTheme.preferMultiattack,
       descriptionTone: defaultTheme.descriptionTone,
@@ -58,7 +72,7 @@ export async function resolveTheme(template?: EnemyTemplate): Promise<ResolvedTh
     damageTypes: template.damageTypes && template.damageTypes.length > 0
       ? template.damageTypes
       : defaultTheme.commonDamageTypes,
-    preferredCombatRole: template.combatRole || defaultTheme.preferredCombatRole,
+    preferredCombatRole: mapCombatRoleToPreferred(template.combatRole || defaultTheme.preferredCombatRole),
     difficultyBias: template.difficultyModifier !== undefined
       ? template.difficultyModifier
       : defaultTheme.difficultyBias,

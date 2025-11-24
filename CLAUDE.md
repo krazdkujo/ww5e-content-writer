@@ -11,6 +11,8 @@ Auto-generated from all feature plans. Last updated: 2025-11-20
 - File-based slash commands in `.claude/commands/` directory (004-rename-slash-commands)
 - TypeScript with Node.js 18+ (ES modules), Zod validation, proper-lockfile for atomic writes (005-npc-file-improvements)
 - Enhanced file naming: {slug}-v{number}.md pattern, CR documentation files: {slug}-v{number}-cr.md (005-npc-file-improvements)
+- TypeScript with Node.js 18+ (ES modules), Zod validation for custom ability parsing, natural language processing for ability descriptions, existing tone-applicator system for flavor generation (006-npc-flavor-integration)
+- Integrated flavor generation in NPC stat blocks: appearance, behavior, personality sections; custom abilities with natural language input; setting-based tone application (006-npc-flavor-integration)
 
 - JavaScript/TypeScript (Node.js latest LTS) - Claude Code agent runtime environment + Playwright (web automation), Claude Code Agent SDK (swarm orchestration), file-system operations (caching) (001-deterministic-agents)
 
@@ -18,8 +20,9 @@ Auto-generated from all feature plans. Last updated: 2025-11-20
 
 ```text
 src/
-├── models/           # Data models (EnemyStatBlock, CRDocumentation)
-├── services/         # Business logic (versionHistory, crDocumentation)
+├── models/           # Data models (EnemyStatBlock, CRDocumentation, CustomAbility, FlavorElements)
+├── services/         # Business logic (versionHistory, crDocumentation, flavorGenerator, customAbilityIntegrator)
+├── flavor/           # Flavor generation (tone-applicator, mechanics-extractor, flavor-validator)
 ├── utils/            # Utilities (fileStorage, markdownFormatter)
 └── commands/         # Slash command entry points (npc.ts)
 tests/
@@ -36,6 +39,7 @@ npm test; npm run lint
 JavaScript/TypeScript (Node.js latest LTS) - Claude Code agent runtime environment: Follow standard conventions
 
 ## Recent Changes
+- 006-npc-flavor-integration: Added integrated flavor generation (appearance, behavior, personality), custom abilities with natural language parsing, setting-based tone application, regeneration with modified flavor
 - 005-npc-file-improvements: Added TypeScript with Node.js 18+ (ES modules), Zod validation, proper-lockfile for atomic writes
 - 004-rename-slash-commands: Added JavaScript/TypeScript (Node.js 18+) + Existing project dependencies (no new dependencies required)
 - 003-npc-slash-command: Added JavaScript/TypeScript (Node.js 18+) with ES modules

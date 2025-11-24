@@ -11,6 +11,12 @@ export interface VersionEntry {
     partyLevel: number;
     difficulty: EncounterDifficulty;
     templateUsed?: string;
+    // Flavor parameters (added in 006-npc-flavor-integration)
+    customAbilities?: string;
+    customAppearance?: string;
+    customBehavior?: string;
+    customPersonality?: string;
+    settingPath?: string;
   };
   output: {
     targetCR: number;
@@ -18,6 +24,9 @@ export interface VersionEntry {
     crVariance: number;
     warningCount: number;
     generationTimeMs: number;
+    // Flavor generation metrics (added in 006-npc-flavor-integration)
+    flavorGenerationTimeMs?: number;
+    flavorValidationWarnings?: number;
   };
   changeDescription?: string;
   changedBy?: string;

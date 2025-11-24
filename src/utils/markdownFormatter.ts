@@ -1,7 +1,9 @@
 // T024: Markdown formatter for D&D 5E stat block format
+// T015: Extended to support flavor sections (appearance, behavior, personality)
 
 import type { EnemyStatBlock, MovementSpeeds, AbilityScores } from '../models/EnemyStatBlock.js';
 import { formatAbilityScore } from '../models/EnemyStatBlock.js';
+import type { FlavorElements } from '../models/FlavorElements.js';
 
 function formatSpeeds(speeds: MovementSpeeds): string {
   const parts: string[] = [];
@@ -102,6 +104,46 @@ function formatActions(actions: Array<{ name: string; description: string; warni
     .join('\n\n');
 }
 
+/**
+ * T015: Format flavor sections for markdown output
+ *
+ * Flavor sections appear ABOVE the stat block separator line,
+ * providing narrative context before mechanical details.
+ */
+function formatFlavorSections(flavor: FlavorElements): string {
+  const sections: string[] = [];
+
+  if (flavor.appearance) {
+    sections.push('## Appearance');
+    sections.push('');
+    sections.push(flavor.appearance);
+    sections.push('');
+  }
+
+  if (flavor.behavior) {
+    sections.push('## Behavior');
+    sections.push('');
+    sections.push(flavor.behavior);
+    sections.push('');
+  }
+
+  if (flavor.personality) {
+    sections.push('## Personality');
+    sections.push('');
+    sections.push(flavor.personality);
+    sections.push('');
+  }
+
+  if (flavor.lairDescription) {
+    sections.push('## Lair');
+    sections.push('');
+    sections.push(flavor.lairDescription);
+    sections.push('');
+  }
+
+  return sections.join('\n');
+}
+
 export function formatStatBlock(enemy: EnemyStatBlock): string {
   const sections: string[] = [];
 
@@ -110,6 +152,12 @@ export function formatStatBlock(enemy: EnemyStatBlock): string {
   sections.push('');
   sections.push(`*${enemy.size} ${enemy.type}, ${enemy.alignment}*`);
   sections.push('');
+
+  // T015: Add flavor sections BEFORE stat block separator
+  if (enemy.flavor) {
+    sections.push(formatFlavorSections(enemy.flavor));
+  }
+
   sections.push('---');
   sections.push('');
 
