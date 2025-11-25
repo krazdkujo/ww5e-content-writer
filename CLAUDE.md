@@ -13,6 +13,8 @@ Auto-generated from all feature plans. Last updated: 2025-11-20
 - Enhanced file naming: {slug}-v{number}.md pattern, CR documentation files: {slug}-v{number}-cr.md (005-npc-file-improvements)
 - TypeScript with Node.js 18+ (ES modules), Zod validation for custom ability parsing, natural language processing for ability descriptions, existing tone-applicator system for flavor generation (006-npc-flavor-integration)
 - Integrated flavor generation in NPC stat blocks: appearance, behavior, personality sections; custom abilities with natural language input; setting-based tone application (006-npc-flavor-integration)
+- Markdown (CommonMark + GitHub Flavored Markdown) + None (pure documentation) (007-dnd-session-guide)
+- Single markdown file in `/guides/` directory (007-dnd-session-guide)
 
 - JavaScript/TypeScript (Node.js latest LTS) - Claude Code agent runtime environment + Playwright (web automation), Claude Code Agent SDK (swarm orchestration), file-system operations (caching) (001-deterministic-agents)
 
@@ -39,11 +41,9 @@ npm test; npm run lint
 JavaScript/TypeScript (Node.js latest LTS) - Claude Code agent runtime environment: Follow standard conventions
 
 ## Recent Changes
+- 007-dnd-session-guide: Added Markdown (CommonMark + GitHub Flavored Markdown) + None (pure documentation)
 - 006-npc-flavor-integration: Added integrated flavor generation (appearance, behavior, personality), custom abilities with natural language parsing, setting-based tone application, regeneration with modified flavor
 - 005-npc-file-improvements: Added TypeScript with Node.js 18+ (ES modules), Zod validation, proper-lockfile for atomic writes
-- 004-rename-slash-commands: Added JavaScript/TypeScript (Node.js 18+) + Existing project dependencies (no new dependencies required)
-- 003-npc-slash-command: Added JavaScript/TypeScript (Node.js 18+) with ES modules
-- 002-enemy-generator: Added JavaScript/TypeScript (Node.js latest LTS) - Claude Code agent runtime environment + Claude Code Agent SDK (swarm orchestration), Playwright (web automation for 5e.tools fetching), file-system operations (caching and version history)
 
 
 <!-- MANUAL ADDITIONS START -->
