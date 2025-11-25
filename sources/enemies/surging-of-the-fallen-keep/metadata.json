@@ -1,0 +1,29 @@
+{
+  "name": "Surging of the Fallen Keep",
+  "slug": "surging-of-the-fallen-keep",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-25T13:55:40.772Z",
+  "updatedAt": "2025-11-25T13:55:40.772Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-25T13:55:40.772Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\surging-of-the-fallen-keep\\surging-of-the-fallen-keep-v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 7,
+        "difficulty": "medium",
+        "templateUsed": "Surging of the Fallen Keep"
+      },
+      "output": {
+        "targetCR": 7,
+        "actualCR": 7,
+        "crVariance": 0,
+        "warningCount": 0,
+        "generationTimeMs": 1
+      }
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}

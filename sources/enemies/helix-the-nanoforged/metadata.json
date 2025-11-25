@@ -1,0 +1,30 @@
+{
+  "name": "Helix the Nanoforged",
+  "slug": "helix-the-nanoforged",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-24T23:41:10.997Z",
+  "updatedAt": "2025-11-24T23:41:10.997Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-24T23:41:10.997Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\helix-the-nanoforged\\helix-the-nanoforged-v1.md",
+      "input": {
+        "partySize": 5,
+        "partyLevel": 6,
+        "difficulty": "deadly",
+        "templateUsed": "Helix the Nanoforged"
+      },
+      "output": {
+        "targetCR": 10,
+        "actualCR": 9,
+        "crVariance": 1,
+        "warningCount": 1,
+        "generationTimeMs": 3
+      },
+      "crDocumentationPath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\helix-the-nanoforged\\helix-the-nanoforged-v1-cr.md"
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}

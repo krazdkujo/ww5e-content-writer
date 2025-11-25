@@ -1,0 +1,29 @@
+{
+  "name": "Thornwickbone",
+  "slug": "thornwickbone",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-25T13:55:40.791Z",
+  "updatedAt": "2025-11-25T13:55:40.791Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-25T13:55:40.791Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\thornwickbone\\thornwickbone-v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 2,
+        "difficulty": "medium",
+        "templateUsed": "Thornwickbone"
+      },
+      "output": {
+        "targetCR": 2,
+        "actualCR": 2,
+        "crVariance": 0,
+        "warningCount": 0,
+        "generationTimeMs": 0
+      }
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}

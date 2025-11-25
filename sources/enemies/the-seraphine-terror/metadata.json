@@ -1,0 +1,29 @@
+{
+  "name": "The Seraphine Terror",
+  "slug": "the-seraphine-terror",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-25T13:55:40.784Z",
+  "updatedAt": "2025-11-25T13:55:40.784Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-25T13:55:40.784Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\the-seraphine-terror\\the-seraphine-terror-v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 2,
+        "difficulty": "medium",
+        "templateUsed": "The Seraphine Terror"
+      },
+      "output": {
+        "targetCR": 2,
+        "actualCR": 2,
+        "crVariance": 0,
+        "warningCount": 0,
+        "generationTimeMs": 0
+      }
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}

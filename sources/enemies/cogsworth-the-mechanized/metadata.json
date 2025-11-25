@@ -1,0 +1,30 @@
+{
+  "name": "Cogsworth the Mechanized",
+  "slug": "cogsworth-the-mechanized",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-24T17:57:30.322Z",
+  "updatedAt": "2025-11-24T17:57:30.322Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-24T17:57:30.322Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\cogsworth-the-mechanized\\cogsworth-the-mechanized-v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 5,
+        "difficulty": "deadly",
+        "templateUsed": "Cogsworth the Mechanized"
+      },
+      "output": {
+        "targetCR": 9,
+        "actualCR": 9,
+        "crVariance": 0,
+        "warningCount": 0,
+        "generationTimeMs": 1
+      },
+      "crDocumentationPath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\cogsworth-the-mechanized\\cogsworth-the-mechanized-v1-cr.md"
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}

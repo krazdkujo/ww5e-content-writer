@@ -1,0 +1,29 @@
+{
+  "name": "The Roaring Warden",
+  "slug": "the-roaring-warden",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-25T13:55:40.787Z",
+  "updatedAt": "2025-11-25T13:55:40.787Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-25T13:55:40.787Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\the-roaring-warden\\the-roaring-warden-v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 7,
+        "difficulty": "medium",
+        "templateUsed": "The Roaring Warden"
+      },
+      "output": {
+        "targetCR": 7,
+        "actualCR": 7,
+        "crVariance": 0,
+        "warningCount": 0,
+        "generationTimeMs": 0
+      }
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Final Test",
+  "slug": "final-test",
+  "latestVersion": 1,
+  "totalVersions": 1,
+  "createdAt": "2025-11-24T15:19:47.365Z",
+  "updatedAt": "2025-11-24T15:19:47.365Z",
+  "versions": [
+    {
+      "version": 1,
+      "createdAt": "2025-11-24T15:19:47.365Z",
+      "filePath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\final-test\\final-test-v1.md",
+      "input": {
+        "partySize": 4,
+        "partyLevel": 3,
+        "difficulty": "medium",
+        "templateUsed": "Final Test"
+      },
+      "output": {
+        "targetCR": 3,
+        "actualCR": 3,
+        "crVariance": 0,
+        "warningCount": 0,
+        "generationTimeMs": 1
+      },
+      "crDocumentationPath": "C:\\Dev\\WW5E Content Writer\\WW5E\\sources\\enemies\\final-test\\final-test-v1-cr.md"
+    }
+  ],
+  "fileNamingVersion": "slug-prefixed"
+}
